@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "antigravity-harness"
+version = "0.1.0"
+description = "CLI harness for the Antigravity IDE language server agent API."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kaycke" }]
+license = { text = "MIT" }
+keywords = ["antigravity", "cli", "agent", "language-server"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+agy-agent = "antigravity_harness.cli:main"
+antigravity-agent = "antigravity_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
